@@ -1,0 +1,236 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                         SMS FIX CHECKLIST                                  ║
+║                    Follow these steps in order                             ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│ STEP 1: KILL ALL NODE PROCESSES                                           │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  [ ] Open Task Manager (Ctrl + Shift + Esc)
+  [ ] Go to "Details" tab
+  [ ] Find ALL "node.exe" processes
+  [ ] Right-click each → "End Task"
+  [ ] Verify NO node.exe processes remain
+
+  OR run this command:
+  
+      taskkill /F /IM node.exe
+
+  [ ] Command executed successfully
+  [ ] All Node processes killed
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│ STEP 2: VERIFY ENVIRONMENT VARIABLES                                      │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  [ ] Open terminal
+  [ ] Navigate to backend folder:
+  
+      cd bulk-email-system/backend
+
+  [ ] Run test script:
+  
+      node test-env.js
+
+  [ ] Verify output shows:
+      ✅ FAST2SMS_API_KEY: ✅ Set
+      ✅ Length: 80
+      ✅ First 10 chars: 2BEyOmlsvP...
+
+  If NOT, check .env file has:
+  FAST2SMS_API_KEY=2BEyOmlsvP0H91IZXWpT78qCRekYg4JoAbSQ5duxjaDzKVFUfwCoeUNQ9Eb870H1fuF6WkJR2cKdsgZp
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│ STEP 3: START BACKEND SERVER                                              │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  [ ] In backend folder, run:
+  
+      npm start
+
+  [ ] Wait for server to start (10 seconds)
+  
+  [ ] Verify console shows:
+      ✅ "MongoDB connected successfully"
+      ✅ "Server running on port 5000"
+      ✅ NO warning about "API key not configured"
+
+  If you see "⚠️ Fast2SMS API key not configured":
+  - Go back to STEP 1
+  - Make sure ALL Node processes are killed
+  - Try again
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│ STEP 4: START FRONTEND                                                    │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  [ ] Open NEW terminal
+  [ ] Navigate to frontend folder:
+  
+      cd bulk-email-system/frontend
+
+  [ ] Run:
+  
+      npm start
+
+  [ ] Browser opens to http://localhost:3000
+  [ ] Frontend loads successfully
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│ STEP 5: TEST SMS FUNCTIONALITY                                            │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  [ ] Go to http://localhost:3000
+  [ ] Click "Register" button
+  [ ] Fill in registration form:
+      - Name: Test User
+      - Email: test@example.com
+      - Phone: 9876543210 (10 digits, no +91)
+      - Password: Test@123
+  [ ] Click "Register"
+
+  [ ] Check BACKEND CONSOLE for:
+      ✅ "✅ SMS sent to 9876543210"
+      
+  [ ] Check YOUR PHONE for:
+      ✅ SMS with OTP code
+      ✅ Message from "TXTIND"
+      ✅ Contains verification code
+
+  [ ] Check YOUR EMAIL for:
+      ✅ Verification email
+      ✅ Contains verification code
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│ STEP 6: VERIFY SMS FEATURES                                               │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  Test Registration SMS:
+  [ ] Register new user
+  [ ] Receive OTP SMS
+  [ ] Backend shows "✅ SMS sent"
+
+  Test Welcome SMS:
+  [ ] Verify email with code
+  [ ] Receive welcome SMS
+  [ ] Backend shows "✅ SMS sent"
+
+  Test Login SMS:
+  [ ] Login with credentials
+  [ ] Receive security notification SMS
+  [ ] Backend shows "✅ SMS sent"
+
+  Test Booking SMS:
+  [ ] Search for buses
+  [ ] Book a ticket
+  [ ] Complete payment
+  [ ] Receive booking confirmation SMS
+  [ ] Backend shows "✅ SMS sent"
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│ SUCCESS INDICATORS                                                         │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  ✅ Backend console shows: "✅ SMS sent to [phone]"
+  ✅ No warning about "API key not configured"
+  ✅ SMS arrives on phone within 30 seconds
+  ✅ test-env.js shows API key is set
+  ✅ Registration completes successfully
+  ✅ All SMS features working
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│ FAILURE INDICATORS                                                         │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  ❌ Console shows: "⚠️ Fast2SMS API key not configured"
+  ❌ test-env.js shows API key NOT set
+  ❌ No SMS received on phone
+  ❌ Backend console shows no SMS messages
+
+  If you see any of these:
+  → Go back to STEP 1
+  → Make sure ALL Node processes are killed
+  → Close ALL terminal windows
+  → Start fresh
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│ QUICK RESTART OPTION                                                       │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  Instead of manual steps, double-click:
+  
+      RESTART_EVERYTHING.bat
+
+  This will automatically:
+  [ ] Kill all Node processes
+  [ ] Verify environment variables
+  [ ] Start backend server
+  [ ] Start worker
+  [ ] Start frontend
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│ TROUBLESHOOTING                                                            │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  Problem: Still seeing "API key not configured"
+  Solution:
+  [ ] Close ALL terminal windows
+  [ ] Open Task Manager
+  [ ] Kill ALL node.exe processes manually
+  [ ] Wait 5 seconds
+  [ ] Open NEW terminal
+  [ ] Start backend again
+
+  Problem: SMS not arriving
+  Solution:
+  [ ] Check backend console for "✅ SMS sent" message
+  [ ] Wait 30 seconds (SMS can be delayed)
+  [ ] Check Fast2SMS dashboard: https://www.fast2sms.com/dashboard
+  [ ] Verify SMS credits remaining (100 free per day)
+  [ ] Check phone number format (10 digits, no +91)
+
+  Problem: Can't find node.exe in Task Manager
+  Solution:
+  [ ] Click "More details" at bottom
+  [ ] Go to "Details" tab (not "Processes")
+  [ ] Look for node.exe there
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│ ADDITIONAL RESOURCES                                                       │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  Read these files for more help:
+  
+  [ ] FIX_SMS_NOW.md - Quick fix guide
+  [ ] COMPLETE_RESTART_GUIDE.md - Detailed instructions
+  [ ] WHY_SMS_NOT_WORKING.md - Technical explanation
+  [ ] STEP_BY_STEP_FIX.txt - Visual guide
+  [ ] SMS_NOTIFICATIONS_ADDED.md - Feature documentation
+
+  Fast2SMS Resources:
+  
+  [ ] Dashboard: https://www.fast2sms.com/dashboard
+  [ ] API Docs: https://www.fast2sms.com/dashboard/dev-api
+  [ ] Support: Check dashboard for help
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│ FINAL CHECKLIST                                                            │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  [ ] All Node processes killed
+  [ ] Environment variables verified
+  [ ] Backend server started fresh
+  [ ] Frontend started
+  [ ] Registration tested
+  [ ] SMS received on phone
+  [ ] Backend shows "✅ SMS sent"
+  [ ] No warnings in console
+  [ ] All SMS features working
+
+  🎉 IF ALL CHECKED: SMS IS WORKING! 🎉
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║                         YOU'RE DONE!                                       ║
+║                  SMS notifications are now working                         ║
+╚════════════════════════════════════════════════════════════════════════════╝
